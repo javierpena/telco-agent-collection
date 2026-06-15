@@ -9,7 +9,7 @@ Install collections using [Lola](https://github.com/LobsterTrap/lola), the AI sk
 ### One-time setup: add marketplace
 
 ```bash
-lola market add telco-agentic-collections https://raw.githubusercontent.com/javierpena/telco-agent-collection/main/marketplace/telco-agentic-collection.yml
+lola market add telco-agentic-collections https://raw.githubusercontent.com/javierpena/telco-agent-collection/main/marketplace/telco-agentic-collection.yaml
 ```
 
 ### Install a module
@@ -32,7 +32,7 @@ lola install -f telco-openshift
 ## Installation
 
 ```bash
-lola market add telco-agentic-collections https://raw.githubusercontent.com/javierpena/telco-agent-collection/main/marketplace/telco-agentic-collection.yml
+lola market add telco-agentic-collections https://raw.githubusercontent.com/javierpena/telco-agent-collection/main/marketplace/telco-agentic-collection.yaml
 lola install -f telco-openshift
 ```
 

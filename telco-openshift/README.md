@@ -63,7 +63,7 @@ This module is designed to work with the following MCP servers, configured in [m
 
 ```bash
 # One-time: add marketplace
-lola market add telco-agentic-collections https://raw.githubusercontent.com/javierpena/telco-agent-collection/main/marketplace/telco-agentic-collection.yml
+lola market add telco-agentic-collections https://raw.githubusercontent.com/javierpena/telco-agent-collection/main/marketplace/telco-agentic-collection.yaml
 
 # Install this module
 lola install -f telco-openshift
