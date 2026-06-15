@@ -1,0 +1,61 @@
+{
+  "categories": [
+    "Network Operations",
+    "5G RAN",
+    "OpenShift Networking"
+  ],
+  "contents": {
+    "description": "The telco-openshift pack provides skills for SR-IOV pod network health checking and comprehensive diagnostics for OpenShift pods using SR-IOV.\n",
+    "orchestration_skills": [],
+    "skills": [
+      {
+        "description": "Run a complete health check of the network for an OpenShift pod that uses SR-IOV.",
+        "name": "check-sriov-pod-network-health",
+        "summary_markdown": "Run a complete health check of the network for an OpenShift pod using SR-IOV.\n**Use when:**\n- Check SR-IOV network health for pod <name> in namespace <ns>\n- Troubleshoot high latency on pod using SR-IOV\n- Verify SR-IOV configuration for high-performance pod\n**What it does:**\n- Checks OpenShift node configuration (CPU, PerformanceProfile)\n- Validates pod configuration (annotations, QoS, throttling)\n- Examines node network configuration (MTU, NIC errors)\n- Inspects kernel networking settings (buffers, softnet, SMI)\n- Generates comprehensive health report with PASS/WARN/FAIL status\n"
+      }
+    ],
+    "skills_decision_guide": [
+      {
+        "reason": "Diagnoses SR-IOV network configuration and health for a specific pod.",
+        "skill_to_use": "check-sriov-pod-network-health",
+        "user_request": "\"Check SR-IOV network health for pod <name> in namespace <ns>\""
+      }
+    ]
+  },
+  "deploy_and_use": "#deploy_and_use.md",
+  "description": "5G SRE tools for SR-IOV pod network diagnostics, health checks, and troubleshooting.",
+  "id": "telco-openshift",
+  "marketplaces": [
+    "Claude Code",
+    "Cursor"
+  ],
+  "maturity": "GREEN",
+  "mcp_section": "#mcp_section.md",
+  "name": "Telco 5G RAN and Network SRE",
+  "personas": [
+    "Network SRE",
+    "OpenShift Administrator"
+  ],
+  "provider": "Telco Engineering",
+  "resources": [
+    {
+      "description": "SR-IOV Network Operator documentation.",
+      "title": "OpenShift SR-IOV Operator",
+      "url": "https://docs.openshift.com/container-platform/latest/networking/network_sriov/understanding-sriov-operator.html"
+    },
+    {
+      "description": "Performance profiles and cluster tuning.",
+      "title": "OpenShift Performance Addon Operator",
+      "url": "https://docs.openshift.com/container-platform/latest/scalability_and_performance/about-performance-addon-operator.html"
+    }
+  ],
+  "sample_workflows": [
+    {
+      "name": "SR-IOV Pod Network Health Check",
+      "workflow": "User: \"Check SR-IOV network health for pod <pod-name> in namespace <namespace>\"\n- check-sriov-pod-network-health skill performs multi-step diagnostic\n- Reports PASS/WARN/FAIL for each check category\nUser: \"What should I fix first?\"\n- check-sriov-pod-network-health suggests prioritized next steps\n"
+    }
+  ],
+  "summary": "Agentic skills for OpenShift SR-IOV pod network health checking and diagnostic analysis.",
+  "support_level": "Unknown",
+  "version": "0.1.0"
+}

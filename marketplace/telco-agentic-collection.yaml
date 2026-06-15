@@ -1,0 +1,20 @@
+# This file is the Lola marketplace registry for telco-agent-collection.
+# Add entries for each agentic pack below.
+# Installed via: lola market add telco-agentic-collections <url-to-this-file>
+
+name: "telco-agentic-collections"
+description: "Agentic collections for telco operations running on OpenShift."
+url: "https://github.com/javierpena/telco-agent-collection"
+version: "0.1.0"
+
+modules:
+  - name: "telco-openshift"
+    description: "Tools to monitor, check and fix issues on OpenShift clusters dedicated to Telco operations"
+    version: "0.1.0"
+    repository: "https://github.com/javierpena/telco-agent-collection"
+    path: "telco-openshift"
+    tags:
+      - "telco"
+      - "5g"
+      - "ran"
+      - "network-sre"

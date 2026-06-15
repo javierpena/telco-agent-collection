@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "openshift": {
+      "command": "podman",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "--network=host",
+        "--userns=keep-id:uid=65532,gid=65532",
+        "-v", "${KUBECONFIG}:/kubeconfig:ro,Z",
+        "--entrypoint", "/app/kubernetes-mcp-server",
+        "quay.io/ecosystem-appeng/openshift-mcp-server@sha256:3531cb78f51f8c7ebcdb21adc21358ab8924116994848a3ce1ff542b3fc23742",
+        "--kubeconfig", "/kubeconfig",
+        "--toolsets", "core,config,observability"
+      ],
+      "env": {
+        "KUBECONFIG": "${KUBECONFIG}"
+      },
+      "description": "Red Hat Openshift MCP server for interacting with Openshift Container Platform clusters and its operators",
+      "security": {
+        "isolation": "container",
+        "network": "local",
+        "credentials": "env-only"
+      }
+    },	
+    "openshift-filesystem-mcp": {
+      "type": "http",
+      "url": "${OPENSHIFT_FILESYSTEM_MCP_URL}/mcp",
+      "description": "An MCP server that exposes read-only access to OpenShift node host paths (/etc, /sys, /proc, /usr) over HTTP/SSE. Intended for use with AI assistants and tools that speak MCP and need to inspect host-level configuration and system state on an OpenShift cluster.",
+      "security": { "isolation": "remote", "network": "cluster", "credentials": "env-only" }
+    },
+    "openshift-lowlevel-mcp": {
+      "type": "http",
+      "url": "${OPENSHIFT_LOWLEVEL_MCP_URL}/mcp",
+      "description": "An MCP server that exposes low level information from an OpenShift node, such as ethtool statistics, CPU MSR registers and the list of processes or IRQs allowed to run on a specific CPU.",
+      "security": { "isolation": "remote", "network": "cluster", "credentials": "env-only" }
+    }
+  }
+}
